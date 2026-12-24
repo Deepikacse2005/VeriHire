@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriHire | Analysis History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #17243a;
+        }
+
+        header {
+            background: #101e3b;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #69b5ff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        main {
+            padding: 40px 7%;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .history-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 15px #17243a10;
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .high {
+            background: #fde8e7;
+            color: #c0392b;
+        }
+
+        .medium {
+            background: #fff2d9;
+            color: #bd7a13;
+        }
+
+        .low {
+            background: #e3f5e9;
+            color: #16834b;
+        }
+
+        .details {
+            color: #526174;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            color: #718096;
+        }
+
+        button {
+            background: #1766b1;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            main {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+  <script type="module" crossorigin src="/assets/history-BhVMcBRG.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/firebase-CCIs7fpY.js">
+  <link rel="modulepreload" crossorigin href="/assets/logout-CQPOfg9W.js">
+</head>
+<body>
+
+<header>
+    <div class="logo">VeriHire.</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <button id="logoutBtn">Logout</button>
+    </nav>
+</header>
+
+<main>
+    <h1>Analysis History</h1>
+    <p class="subtitle">
+        View your previously analyzed job opportunities.
+    </p>
+
+    <div id="historyList">
+        Loading your analysis history...
+    </div>
+</main>
+
+
+</body>
+</html>

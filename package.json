@@ -1,0 +1,14 @@
+
+{
+  "name": "verihire",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1",
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriHire | Report Suspicious Job</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #17243a;
+        }
+
+        header {
+            background: #101e3b;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #69b5ff;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 18px #17243a12;
+        }
+
+        h1 { margin-bottom: 10px; }
+
+        .subtitle {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5deea;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 22px;
+            width: 100%;
+            background: #1766b1;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #status {
+            margin-top: 18px;
+            line-height: 1.5;
+        }
+
+        @media(max-width:600px) {
+            header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">VeriHire.</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="history.html">History</a>
+        <button id="logoutBtn" style="width:auto;margin:0;padding:9px 14px;">Logout</button>
+    </nav>
+</header>
+
+<main>
+    <div class="form-card">
+        <h1>Report a Suspicious Job</h1>
+        <p class="subtitle">
+            Help others stay safe by reporting recruitment offers
+            that you believe may be fraudulent.
+        </p>
+
+        <form id="reportForm">
+            <label for="jobTitle">Job Title</label>
+            <input id="jobTitle" type="text"
+                   placeholder="Enter job title" required maxlength="150">
+
+            <label for="company">Company Name</label>
+            <input id="company" type="text"
+                   placeholder="Enter company name" required maxlength="150">
+
+            <label for="jobLink">Job Posting Link (Optional)</label>
+            <input id="jobLink" type="url"
+                   placeholder="https://example.com/job">
+
+            <label for="reason">Why are you reporting this job?</label>
+            <textarea id="reason"
+                      placeholder="Describe suspicious activities, payment requests, or misleading promises..."
+                      required maxlength="3000"></textarea>
+
+            <button id="submitBtn" type="submit">Submit Report</button>
+        </form>
+
+        <p id="status" role="status"></p>
+    </div>
+</main>
+
+<script type="module" src="report.js"></script>
+<script type="module" src="logout.js"></script>
+
+</body>
+</html>
