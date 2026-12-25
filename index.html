@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VeriHire | AI Job Fraud Detection</title>
@@ -34,7 +33,12 @@ button:hover{background:#104c88}
 .feature h3{margin-bottom:10px;color:#1766a5}
 .feature p{color:#718096;line-height:1.6;font-size:14px}
 footer{text-align:center;padding:25px;background:#101e3b;color:#cbd5e1;margin-top:30px}
-@media(max-width:750px){header{flex-direction:column;gap:15px}nav a{margin:5px}.stats,.analysis,.feature-grid{grid-template-columns:1fr}.hero h1{font-size:29px}}
+@media(max-width:750px){
+header{flex-direction:column;gap:15px}
+nav a{margin:5px}
+.stats,.analysis,.feature-grid{grid-template-columns:1fr}
+.hero h1{font-size:29px}
+}
 </style>
 </head>
 <body>
@@ -48,11 +52,9 @@ footer{text-align:center;padding:25px;background:#101e3b;color:#cbd5e1;margin-to
 <a href="#about">About</a>
 <a href="history.html">Analysis History</a>
 <a href="report.html">Report Suspicious Job</a>
-
 <button id="logoutBtn" style="background:#1764a5;color:white;padding:10px 18px;border:none;border-radius:8px;cursor:pointer;">
 Logout
 </button>
-
 </nav>
 </header>
 
@@ -79,10 +81,13 @@ Analyze recruitment messages, identify warning signs and make safer career decis
 <div class="card">
 <label>Job Title</label>
 <input id="jobTitle" placeholder="e.g. Software Developer">
+
 <label>Company Name</label>
 <input id="company" placeholder="Enter company name">
+
 <label>Recruitment Message / Job Description</label>
 <textarea id="jobText" placeholder="Paste the job offer or recruitment message here..."></textarea>
+
 <button onclick="analyzeJob()">Analyze Job Offer</button>
 <div class="result" id="result"></div>
 </div>
@@ -104,6 +109,7 @@ Analyze recruitment messages, identify warning signs and make safer career decis
 <h2>Key Features</h2>
 <p>Tools designed to help job seekers recognize suspicious recruitment offers.</p>
 </div>
+
 <div class="feature-grid">
 <div class="card feature"><h3>AI Job Analysis</h3><p>Analyze job advertisements and recruitment messages to identify suspicious indicators.</p></div>
 <div class="card feature"><h3>Risk Assessment</h3><p>Understand potential risk through Low, Medium and High risk categories.</p></div>
@@ -118,7 +124,8 @@ Analyze recruitment messages, identify warning signs and make safer career decis
 <div class="card">
 <h2>About VeriHire</h2><br>
 <p>VeriHire is designed to help job seekers make informed decisions by identifying suspicious patterns in online recruitment offers. It uses Generative AI to provide risk assessments and understandable explanations.</p>
-<br><p><b>Note:</b> Risk assessments are indicative and do not independently prove whether a job is genuine or fraudulent.</p>
+<br>
+<p><b>Note:</b> Risk assessments are indicative and do not independently prove whether a job is genuine or fraudulent.</p>
 </div>
 </section>
 </main>
@@ -141,36 +148,37 @@ async function analyzeJob() {
     result.innerHTML = '<p>Analyzing with Gemini AI... Please wait.</p>';
 
     try {
-        const prompt = `
-You are a job fraud detection assistant.
+        const response = await fetch('/api/analyze', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                title: title,
+                company: company,
+                message: message
+            })
+        });
 
-Analyze this recruitment offer carefully.
+        const data = await response.json();
 
-Job title: ${title}
-Company: ${company}
-Recruitment message: ${message}
+        if (!response.ok) {
+            throw new Error(data.error || 'Gemini analysis failed.');
+        }
 
-Identify suspicious warning signs.
-Return your answer in exactly this format:
+        const aiText = data.text;
 
-Risk Level: Low, Medium, or High
-Warning Signs:
-- List each warning sign in simple language.
-Explanation: Give a short explanation.
-
-Consider upfront payments, unrealistic promises, suspicious contact details,
-requests for sensitive information, and other recruitment scam indicators.
-Do not assume that a company is fraudulent without evidence.
-`;
-
-        const response = await window.verihireModel.generateContent(prompt);
-        const aiText = response.response.text();
+        if (typeof aiText !== 'string' || !aiText.trim()) {
+            throw new Error('Gemini returned an empty response.');
+        }
 
         const riskMatch = aiText.match(/Risk Level:\s*(Low|Medium|High)/i);
         const risk = riskMatch ? riskMatch[1] : 'Medium';
 
         const warnings = [];
-        const warningSection = aiText.match(/Warning Signs:([\s\S]*?)(?=Explanation:|$)/i);
+        const warningSection = aiText.match(
+            /Warning Signs:([\s\S]*?)(?=Explanation:|$)/i
+        );
 
         if (warningSection) {
             warningSection[1].split('\n')
@@ -199,25 +207,35 @@ Do not assume that a company is fraudulent without evidence.
 
     } catch (error) {
         console.error('Gemini AI Error:', error);
+
         result.innerHTML =
             '<h3>Analysis could not be completed</h3>' +
-            '<p>Please try again. Check the browser console for the error.</p>';
+            '<p>' + escapeHTML(error.message) + '</p>';
     }
 }
-function escapeHTML(value){
- return value.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(c) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[c];
+    });
 }
 </script>
+
 <script type="module">
 import { saveAnalysis } from "./analysis.js";
-import { model } from "./firebase.js";
-
 window.saveAnalysis = saveAnalysis;
-window.verihireModel = model;
 </script>
+
 <script type="module" src="firebase.js"></script>
 <script type="module" src="protect.js"></script>
 <script type="module" src="auth-guard.js"></script>
 <script type="module" src="logout.js"></script>
+
 </body>
 </html>
