@@ -1,7 +1,9 @@
 
 export default async function handler(req, res) {
     if (req.method !== "POST") {
-        return res.status(405).json({ error: "Method not allowed" });
+        return res.status(405).json({
+            error: "Method not allowed"
+        });
     }
 
     try {
@@ -39,25 +41,57 @@ export default async function handler(req, res) {
         }
 
         const prompt = `
-You are a job fraud detection assistant.
+You are an expert AI job fraud detection assistant.
 
-Analyze this recruitment offer.
+Analyze the recruitment offer carefully.
 
 Job title: ${title.trim()}
 Company: ${company.trim()}
 Recruitment message: ${message.trim()}
 
-Return your answer in this format:
+IMPORTANT RISK ASSESSMENT RULES:
+
+1. HIGH RISK:
+- Any demand for registration fees, processing fees,
+  interview fees, security deposits or payment to obtain a job.
+- Guaranteed job offers without a proper selection process.
+- Immediate selection without an interview combined
+  with payment demands or unrealistic promises.
+- Requests for urgent money transfers to secure employment.
+- Strong evidence of identity theft or financial fraud.
+
+2. MEDIUM RISK:
+- Suspicious or incomplete company information.
+- Unusual recruitment communication.
+- Unrealistic salary claims without clear evidence.
+- Missing interview or verification details without
+  other strong fraud indicators.
+
+3. LOW RISK:
+- No significant suspicious indicators.
+- Clear recruitment details and a reasonable hiring process.
+- Do not assume a job is genuine just because warning signs
+  are not present.
+
+A request for upfront recruitment payment must normally
+result in HIGH RISK.
+
+Do not lower the risk to Medium when a clear upfront
+job-related payment demand is present.
+
+Return your answer in exactly this format:
 
 Risk Level: Low, Medium, or High
-Warning Signs:
-- List suspicious signs in simple language.
-Explanation: Give a short explanation.
 
-Consider payment requests, unrealistic promises,
-suspicious contact details and requests for sensitive
-information. Do not declare a company fraudulent
-without evidence.
+Warning Signs:
+- List each warning sign in simple language.
+- If no warning signs are found, write No major warning signs found.
+
+Explanation:
+Give a short explanation of the risk assessment.
+
+Do not invent facts or declare a company fraudulent
+without sufficient evidence.
 `;
 
         const response = await fetch(
@@ -80,6 +114,7 @@ without evidence.
 
         if (!response.ok) {
             console.error("Gemini API error:", data);
+
             return res.status(502).json({
                 error: "Gemini request failed. Check server logs."
             });
@@ -95,7 +130,9 @@ without evidence.
             });
         }
 
-        return res.status(200).json({ text: aiText });
+        return res.status(200).json({
+            text: aiText
+        });
 
     } catch (error) {
         console.error("Analysis error:", error);
