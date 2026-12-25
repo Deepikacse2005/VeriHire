@@ -2,10 +2,7 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import {
-    initializeAppCheck,
-    ReCaptchaV3Provider
-} from "firebase/app-check";
+
 import {
     getAI,
     getGenerativeModel,
@@ -27,10 +24,7 @@ const app = initializeApp(firebaseConfig);
 
 // Initialize App Check for local development.
 // index.html must set FIREBASE_APPCHECK_DEBUG_TOKEN = true first.
-export const appCheck = initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider("debug-placeholder-site-key"),
-    isTokenAutoRefreshEnabled: true
-});
+
 
 // Initialize Firebase services
 export const auth = getAuth(app);

@@ -1,1 +1,0 @@
-import{j as o,b as e}from"./firebase-CCIs7fpY.js";const a=document.getElementById("logoutBtn");a.addEventListener("click",async()=>{try{await o(e),window.location.href="login.html"}catch(t){alert("Logout failed. Please try again."),console.error(t)}});
